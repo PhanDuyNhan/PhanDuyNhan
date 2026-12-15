@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="100%" height="100%">
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050A14"/>
+      <stop offset="100%" stop-color="#091326"/>
+    </linearGradient>
+    <filter id="neon" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .mono { font-family: 'Segoe UI', 'Fira Code', 'Consolas', monospace; }
+    .bus-flow { stroke-dasharray: 10 14; animation: busMove 1.8s linear infinite; }
+    .bus-flow-rev { stroke-dasharray: 10 14; animation: busMoveRev 1.8s linear infinite; }
+    .core-ring { transform-origin: 600px 115px; animation: spinRing 12s linear infinite; }
+    .node-pulse { animation: nodeGlow 2.4s ease-in-out infinite; }
+    @keyframes busMove { to { stroke-dashoffset: -48; } }
+    @keyframes busMoveRev { to { stroke-dashoffset: 48; } }
+    @keyframes spinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes nodeGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="0" y="0" width="1200" height="230" rx="14" fill="url(#panelBg)" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <text x="28" y="30" class="mono" fill="#00F0FF" font-size="11" letter-spacing="2.5" opacity="0.85">NEURAL_ARCHITECTURE // CORE_CAPABILITIES</text>
+
+  <!-- Animated Data Buses -->
+  <!-- Left Top -> Center -->
+  <path d="M 330 78 L 435 78 L 475 115 L 520 115" fill="none" stroke="#00F0FF" stroke-opacity="0.2" stroke-width="2"/>
+  <path class="bus-flow" d="M 330 78 L 435 78 L 475 115 L 520 115" fill="none" stroke="#00F0FF" stroke-width="2" filter="url(#neon)"/>
+  <!-- Left Bottom -> Center -->
+  <path d="M 330 168 L 435 168 L 475 125 L 520 125" fill="none" stroke="#00FF66" stroke-opacity="0.2" stroke-width="2"/>
+  <path class="bus-flow" d="M 330 168 L 435 168 L 475 125 L 520 125" fill="none" stroke="#00FF66" stroke-width="2" filter="url(#neon)"/>
+  <!-- Center -> Right Top -->
+  <path d="M 680 115 L 725 115 L 765 78 L 870 78" fill="none" stroke="#FF2A6D" stroke-opacity="0.2" stroke-width="2"/>
+  <path class="bus-flow-rev" d="M 870 78 L 765 78 L 725 115 L 680 115" fill="none" stroke="#FF2A6D" stroke-width="2" filter="url(#neon)"/>
+  <!-- Center -> Right Bottom -->
+  <path d="M 680 125 L 725 125 L 765 168 L 870 168" fill="none" stroke="#00F0FF" stroke-opacity="0.2" stroke-width="2"/>
+  <path class="bus-flow-rev" d="M 870 168 L 765 168 L 725 125 L 680 125" fill="none" stroke="#00F0FF" stroke-width="2" filter="url(#neon)"/>
+
+  <!-- Left Module 1: Deep Learning -->
+  <g class="node-pulse">
+    <rect x="28" y="48" width="302" height="62" rx="8" fill="#0B1628" stroke="#00F0FF" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="28" y="48" width="5" height="62" rx="2" fill="#00F0FF"/>
+    <text x="48" y="73" class="mono" fill="#00F0FF" font-size="14" font-weight="700" letter-spacing="1">01 // DEEP LEARNING</text>
+    <text x="48" y="95" class="mono" fill="#94A3B8" font-size="12">PyTorch • TensorFlow • Neural Nets</text>
+  </g>
+
+  <!-- Left Module 2: LLMs & RAG -->
+  <g class="node-pulse">
+    <rect x="28" y="136" width="302" height="62" rx="8" fill="#0B1628" stroke="#00FF66" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="28" y="136" width="5" height="62" rx="2" fill="#00FF66"/>
+    <text x="48" y="161" class="mono" fill="#00FF66" font-size="14" font-weight="700" letter-spacing="1">02 // LLMs &amp; RAG AGENTS</text>
+    <text x="48" y="183" class="mono" fill="#94A3B8" font-size="12">LangChain • VectorDB • Fine-tuning</text>
+  </g>
+
+  <!-- Center Core Chip -->
+  <g class="core-ring">
+    <circle cx="600" cy="115" r="76" fill="none" stroke="#00F0FF" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="14 10"/>
+  </g>
+  <polygon points="600,52 656,84 656,146 600,178 544,146 544,84" fill="#0A192F" stroke="#00F0FF" stroke-width="2.5" filter="url(#neon)"/>
+  <polygon points="600,64 645,90 645,140 600,166 555,140 555,90" fill="#040B16" stroke="#00FF66" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="600" y="110" text-anchor="middle" class="mono" fill="#FFFFFF" font-size="14" font-weight="800" letter-spacing="1.5">AI CORE</text>
+  <text x="600" y="130" text-anchor="middle" class="mono" fill="#00FF66" font-size="11" font-weight="600" letter-spacing="1">PDN // v2.6</text>
+
+  <!-- Right Module 3: Computer Vision -->
+  <g class="node-pulse">
+    <rect x="870" y="48" width="302" height="62" rx="8" fill="#0B1628" stroke="#FF2A6D" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="1167" y="48" width="5" height="62" rx="2" fill="#FF2A6D"/>
+    <text x="890" y="73" class="mono" fill="#FF2A6D" font-size="14" font-weight="700" letter-spacing="1">03 // COMPUTER VISION</text>
+    <text x="890" y="95" class="mono" fill="#94A3B8" font-size="12">OpenCV • YOLO • Object Detection</text>
+  </g>
+
+  <!-- Right Module 4: MLOps & Deployment -->
+  <g class="node-pulse">
+    <rect x="870" y="136" width="302" height="62" rx="8" fill="#0B1628" stroke="#00F0FF" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="1167" y="136" width="5" height="62" rx="2" fill="#00F0FF"/>
+    <text x="890" y="161" class="mono" fill="#00F0FF" font-size="14" font-weight="700" letter-spacing="1">04 // MLOPS &amp; SCALING</text>
+    <text x="890" y="183" class="mono" fill="#94A3B8" font-size="12">Docker • FastAPI • CI/CD Pipelines</text>
+  </g>
+</svg>

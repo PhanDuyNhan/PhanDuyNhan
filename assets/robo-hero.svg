@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="50%" stop-color="#071120"/>
+      <stop offset="100%" stop-color="#040914"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00FF66" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#003844"/>
+      <stop offset="50%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#003844"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Glow Filters -->
+    <filter id="neonCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="neonSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Cyber Grid Pattern -->
+    <pattern id="cyberGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00F0FF" stroke-opacity="0.06" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1" fill="#00F0FF" fill-opacity="0.18"/>
+    </pattern>
+
+    <!-- Clip for scanline -->
+    <clipPath id="hudClip">
+      <rect x="12" y="12" width="1176" height="316" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .hud-font { font-family: 'Segoe UI', 'Fira Code', 'Consolas', monospace; }
+    .spin-slow { transform-origin: 215px 170px; animation: spinCW 22s linear infinite; }
+    .spin-rev { transform-origin: 215px 170px; animation: spinCCW 14s linear infinite; }
+    .spin-fast { transform-origin: 215px 170px; animation: spinCW 7s linear infinite; }
+    .pulse-core { transform-origin: 215px 170px; animation: corePulse 2.6s ease-in-out infinite; }
+    .visor-eye { animation: visorSweep 3.2s ease-in-out infinite; }
+    .circuit-flow { stroke-dasharray: 12 18; animation: dashFlow 2.4s linear infinite; }
+    .circuit-flow-rev { stroke-dasharray: 8 14; animation: dashFlowRev 3s linear infinite; }
+    .scan-beam { animation: scanDown 4.5s linear infinite; }
+    .blink-dot { animation: blink 1.2s steps(2, start) infinite; }
+    .glitch-flicker { animation: flicker 5s infinite; }
+    .bar-1 { animation: eq1 1.8s ease-in-out infinite; transform-origin: bottom; }
+    .bar-2 { animation: eq2 2.2s ease-in-out infinite; transform-origin: bottom; }
+    .bar-3 { animation: eq3 1.5s ease-in-out infinite; transform-origin: bottom; }
+    .bar-4 { animation: eq4 2.5s ease-in-out infinite; transform-origin: bottom; }
+
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes visorSweep {
+      0%, 100% { transform: translateX(-18px); }
+      50% { transform: translateX(18px); }
+    }
+    @keyframes dashFlow { to { stroke-dashoffset: -60; } }
+    @keyframes dashFlowRev { to { stroke-dashoffset: 44; } }
+    @keyframes scanDown {
+      0% { transform: translateY(-60px); }
+      100% { transform: translateY(360px); }
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+    @keyframes flicker {
+      0%, 92%, 96%, 100% { opacity: 1; }
+      93% { opacity: 0.4; }
+      95% { opacity: 0.85; }
+    }
+    @keyframes eq1 { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+    @keyframes eq2 { 0%, 100% { transform: scaleY(0.8); } 50% { transform: scaleY(0.3); } }
+    @keyframes eq3 { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(0.95); } }
+    @keyframes eq4 { 0%, 100% { transform: scaleY(0.9); } 50% { transform: scaleY(0.35); } }
+  </style>
+
+  <!-- Main Background & Grid -->
+  <rect x="0" y="0" width="1200" height="340" rx="16" fill="url(#bgGrad)"/>
+  <g clip-path="url(#hudClip)">
+    <rect x="12" y="12" width="1176" height="316" fill="url(#cyberGrid)"/>
+    <!-- Animated Scanline Beam -->
+    <rect class="scan-beam" x="12" y="0" width="1176" height="48" fill="url(#scanGrad)"/>
+  </g>
+
+  <!-- Outer HUD Border & Corner Brackets -->
+  <rect x="12" y="12" width="1176" height="316" rx="14" fill="none" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M 12 46 L 12 26 Q 12 12 26 12 L 56 12" fill="none" stroke="#00F0FF" stroke-width="3" filter="url(#neonSoft)"/>
+  <path d="M 1144 12 L 1174 12 Q 1188 12 1188 26 L 1188 46" fill="none" stroke="#00F0FF" stroke-width="3" filter="url(#neonSoft)"/>
+  <path d="M 12 294 L 12 314 Q 12 328 26 328 L 56 328" fill="none" stroke="#00FF66" stroke-width="3" filter="url(#neonSoft)"/>
+  <path d="M 1144 328 L 1174 328 Q 1188 328 1188 314 L 1188 294" fill="none" stroke="#FF2A6D" stroke-width="3" filter="url(#neonSoft)"/>
+
+  <!-- Top Telemetry Strip -->
+  <text x="38" y="38" class="hud-font" fill="#00F0FF" font-size="11" letter-spacing="2.5" opacity="0.85">SYS.NODE // PDN-AI-01</text>
+  <line x1="220" y1="34" x2="880" y2="34" stroke="#00F0FF" stroke-opacity="0.2" stroke-width="1"/>
+  <circle class="blink-dot" cx="905" cy="34" r="4" fill="#00FF66" filter="url(#neonSoft)"/>
+  <text x="918" y="38" class="hud-font" fill="#00FF66" font-size="11" letter-spacing="2">NEURAL_CORE: ONLINE</text>
+
+  <!-- Circuit Traces Connecting Robot Core to Title -->
+  <path d="M 325 170 L 395 170 L 420 145 L 470 145" fill="none" stroke="#00F0FF" stroke-opacity="0.25" stroke-width="2"/>
+  <path class="circuit-flow" d="M 325 170 L 395 170 L 420 145 L 470 145" fill="none" stroke="#00F0FF" stroke-width="2" filter="url(#neonSoft)"/>
+  <path d="M 315 205 L 385 205 L 415 235 L 470 235" fill="none" stroke="#00FF66" stroke-opacity="0.25" stroke-width="2"/>
+  <path class="circuit-flow-rev" d="M 315 205 L 385 205 L 415 235 L 470 235" fill="none" stroke="#00FF66" stroke-width="2" filter="url(#neonSoft)"/>
+  <circle cx="470" cy="145" r="4" fill="#00F0FF" filter="url(#neonSoft)"/>
+  <circle cx="470" cy="235" r="4" fill="#00FF66" filter="url(#neonSoft)"/>
+
+  <!-- LEFT: Cyber-Robot / AI Core Emblem -->
+  <!-- Outer Rotating HUD Rings -->
+  <g class="spin-slow">
+    <circle cx="215" cy="170" r="108" fill="none" stroke="#00F0FF" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="18 10 4 10"/>
+    <circle cx="215" cy="62" r="3" fill="#00F0FF"/>
+    <circle cx="215" cy="278" r="3" fill="#00F0FF"/>
+  </g>
+  <g class="spin-rev">
+    <circle cx="215" cy="170" r="92" fill="none" stroke="#00FF66" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="40 25 10 25"/>
+  </g>
+  <g class="spin-fast">
+    <circle cx="215" cy="170" r="76" fill="none" stroke="#FF2A6D" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="14 34"/>
+  </g>
+
+  <!-- Stylized Mecha / Robot Head Silhouette -->
+  <g class="pulse-core">
+    <!-- Antennae -->
+    <line x1="215" y1="98" x2="215" y2="114" stroke="#00F0FF" stroke-width="2.5"/>
+    <circle cx="215" cy="95" r="4" fill="#FF2A6D" filter="url(#neonCyan)"/>
+    <!-- Side Ear Pods -->
+    <rect x="148" y="148" width="12" height="44" rx="4" fill="#0A192F" stroke="#00F0FF" stroke-width="2"/>
+    <rect x="270" y="148" width="12" height="44" rx="4" fill="#0A192F" stroke="#00F0FF" stroke-width="2"/>
+    <!-- Helmet / Chassis -->
+    <polygon points="175,116 255,116 270,138 270,196 248,220 182,220 160,196 160,138" fill="#0B1528" stroke="#00F0FF" stroke-width="2.5" filter="url(#neonSoft)"/>
+    <!-- Inner Plate -->
+    <polygon points="182,126 248,126 258,142 258,190 242,208 188,208 172,190 172,142" fill="#050B16" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="1"/>
+    <!-- Robot Visor Bay -->
+    <rect x="176" y="148" width="78" height="26" rx="6" fill="#02060D" stroke="#00F0FF" stroke-width="1.5"/>
+    <!-- Scanning Cyber Eye -->
+    <g class="visor-eye">
+      <rect x="200" y="153" width="30" height="16" rx="4" fill="url(#visorGrad)" filter="url(#neonCyan)"/>
+      <circle cx="215" cy="161" r="3" fill="#FFFFFF"/>
+    </g>
+    <!-- Vocoder / Mouth Grille -->
+    <g transform="translate(189, 186)">
+      <rect x="0" y="0" width="8" height="12" rx="2" fill="#00F0FF" class="bar-1"/>
+      <rect x="14" y="0" width="8" height="12" rx="2" fill="#00FF66" class="bar-2"/>
+      <rect x="28" y="0" width="8" height="12" rx="2" fill="#00F0FF" class="bar-3"/>
+      <rect x="42" y="0" width="8" height="12" rx="2" fill="#00FF66" class="bar-4"/>
+    </g>
+  </g>
+
+  <!-- RIGHT: Hero Identity & Telemetry -->
+  <text x="495" y="108" class="hud-font" fill="#00FF66" font-size="13" font-weight="700" letter-spacing="3.5">&gt; INITIALIZING_PROFILE // v2.6</text>
+
+  <text x="495" y="162" class="hud-font glitch-flicker" fill="#FFFFFF" font-size="52" font-weight="800" letter-spacing="2" filter="url(#neonSoft)">PHAN DUY NHAN</text>
+  <text x="497" y="164" class="hud-font" fill="#00F0FF" font-size="52" font-weight="800" letter-spacing="2" opacity="0.22">PHAN DUY NHAN</text>
+
+  <text x="495" y="198" class="hud-font" fill="#00F0FF" font-size="20" font-weight="600" letter-spacing="1.5">SOFTWARE &amp; AI ENGINEER  |  NEURAL ARCHITECT</text>
+
+  <text x="495" y="232" class="hud-font" fill="#94A3B8" font-size="14" letter-spacing="0.8">Turning Data into Intelligent Solutions — LLMs, RAG, Computer Vision &amp; MLOps</text>
+
+  <!-- Bottom HUD Pill Modules -->
+  <g transform="translate(495, 256)">
+    <rect x="0" y="0" width="165" height="32" rx="6" fill="#0B1628" stroke="#00F0FF" stroke-opacity="0.5" stroke-width="1"/>
+    <circle cx="16" cy="16" r="4" fill="#00F0FF"/>
+    <text x="28" y="20" class="hud-font" fill="#E2E8F0" font-size="12" font-weight="600">6+ MO AI INTERN</text>
+
+    <rect x="180" y="0" width="175" height="32" rx="6" fill="#0B1628" stroke="#00FF66" stroke-opacity="0.5" stroke-width="1"/>
+    <circle cx="196" cy="16" r="4" fill="#00FF66"/>
+    <text x="208" y="20" class="hud-font" fill="#E2E8F0" font-size="12" font-weight="600">DEEP LEARNING / CV</text>
+
+    <rect x="370" y="0" width="195" height="32" rx="6" fill="#0B1628" stroke="#FF2A6D" stroke-opacity="0.5" stroke-width="1"/>
+    <circle class="blink-dot" cx="386" cy="16" r="4" fill="#FF2A6D"/>
+    <text x="398" y="20" class="hud-font" fill="#E2E8F0" font-size="12" font-weight="600">OPEN TO COLLAB</text>
+  </g>
+</svg>
